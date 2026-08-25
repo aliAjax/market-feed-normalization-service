@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Market Feed Operations</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <header>
+    <div>
+      <strong>Market Feed Operations</strong>
+      <span id="service-state" class="status">Checking</span>
+    </div>
+    <button id="refresh" type="button">Refresh</button>
+  </header>
+  <main>
+    <section>
+      <h1>Source sessions</h1>
+      <div class="toolbar">
+        <input id="source-id" placeholder="Source ID" autocomplete="off">
+        <input id="exchange" placeholder="Exchange" autocomplete="off">
+        <button id="add-source" type="button">Add source</button>
+      </div>
+      <table>
+        <thead><tr><th>ID</th><th>Name</th><th>Exchange</th><th>Priority</th><th>Enabled</th></tr></thead>
+        <tbody id="sources"></tbody>
+      </table>
+    </section>
+    <section>
+      <h2>Quote lookup</h2>
+      <div class="toolbar">
+        <input id="symbol" placeholder="Symbol" autocomplete="off">
+        <button id="lookup" type="button">Lookup</button>
+      </div>
+      <pre id="quote">No quote selected.</pre>
+    </section>
+    <section>
+      <h2>Service metrics</h2>
+      <pre id="metrics">Loading...</pre>
+    </section>
+  </main>
+  <script src="/app.js"></script>
+</body>
+</html>
