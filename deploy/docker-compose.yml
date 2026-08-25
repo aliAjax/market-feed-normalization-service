@@ -1,0 +1,7 @@
+services:
+  normalizer:
+    build: ..
+    ports: ["8093:8093", "9878:9878"]
+    environment:
+      HTTP_ADDR: :8093
+      FIX_ADDR: :9878

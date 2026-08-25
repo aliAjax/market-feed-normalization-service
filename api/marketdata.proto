@@ -1,0 +1,6 @@
+syntax = "proto3";
+package marketdata;
+option go_package = "github.com/example/fix-market-data-normalizer/api";
+service MarketData { rpc Stream(StreamRequest) returns (stream Event); }
+message StreamRequest { repeated string symbols = 1; }
+message Event { string type = 1; string symbol = 2; double last = 3; }
