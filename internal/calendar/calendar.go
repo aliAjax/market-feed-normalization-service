@@ -14,10 +14,10 @@ type Calendar struct {
 }
 
 func New(loc *time.Location) *Calendar {
-	return &Calendar{Location: loc, Holidays: map[string]bool{}, Sessions: []Session{{Name: "regular", Open: "09:30", Close: "16:00"}}}
+	return &Calendar{Location: locationOrUTC(loc), Holidays: map[string]bool{}, Sessions: []Session{{Name: "regular", Open: "09:30", Close: "16:00"}}}
 }
 func (c *Calendar) IsOpen(t time.Time) bool {
-	lt := t.In(c.Location)
+	lt := t.In(c.loc())
 	if c.Holidays[lt.Format("2006-01-02")] {
 		return false
 	}
@@ -35,6 +35,13 @@ func (c *Calendar) IsOpen(t time.Time) bool {
 		}
 	}
 	return false
+}
+
+// loc returns the calendar's location, defaulting to UTC when unset so that a
+// zero-value Calendar or one constructed without a location never panics in
+// time.Date / time.In calls.
+func (c *Calendar) loc() *time.Location {
+	return locationOrUTC(c.Location)
 }
 
 func locationOrUTC(loc *time.Location) *time.Location {

@@ -18,8 +18,8 @@ func (c *Calendar) SegmentsFor(day time.Time) []Segment {
 		if _, e := fmtTime(s.Close, &ch, &cm); e != nil {
 			continue
 		}
-		open := time.Date(day.Year(), day.Month(), day.Day(), oh, om, 0, 0, c.Location)
-		close := time.Date(day.Year(), day.Month(), day.Day(), ch, cm, 0, 0, c.Location)
+		open := time.Date(day.Year(), day.Month(), day.Day(), oh, om, 0, 0, c.loc())
+		close := time.Date(day.Year(), day.Month(), day.Day(), ch, cm, 0, 0, c.loc())
 		out = append(out, Segment{open, close, s.Name})
 	}
 	return out

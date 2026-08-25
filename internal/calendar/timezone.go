@@ -16,5 +16,5 @@ func LoadLocation(name string) (*time.Location, error) {
 	return loc, nil
 }
 func TradingDate(t time.Time, loc *time.Location) string {
-	return t.In(loc).Format("2006-01-02")
+	return t.In(locationOrUTC(loc)).Format("2006-01-02")
 }
