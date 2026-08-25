@@ -1,0 +1,9 @@
+openapi: 3.0.3
+info:
+  title: FIX Market Data Normalizer
+  version: 1.0.0
+paths:
+  /v1/sources: {post: {responses: {"201": {description: created}}}}
+  /v1/instruments: {post: {responses: {"201": {description: created}}}}
+  /v1/quotes/{symbol}: {get: {responses: {"200": {description: quote}}}}
+  /v1/orderbooks/{symbol}: {get: {responses: {"200": {description: orderbook}}}}
