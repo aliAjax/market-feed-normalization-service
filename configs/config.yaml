@@ -1,0 +1,5 @@
+http_addr: :8093
+fix_addr: :9878
+grpc_addr: :9093
+max_fix_message: 65536
+environment: development
